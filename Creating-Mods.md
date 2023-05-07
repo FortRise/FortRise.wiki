@@ -92,9 +92,7 @@ See most of the [examples](https://github.com/Terria-K/ExampleFortRiseMod) here.
 
 ```csharp
 using FortRise;
-using HarmonyLib;
 using Monocle;
-using MonoMod.ModInterop;
 using TowerFall;
 
 namespace ExampleMod;
@@ -112,17 +110,17 @@ public class ExampleModModule : FortModule
 
     public override void LoadContent()
     {
-        
+       // This is where you load your contents.  
     }
 
     public override void Load()
     {
-      
+       // This is where your hooks located.
     }
 
     public override void Unload()
     {
-
+       // Unload the hooks you've loaded.
     }
 }
 
