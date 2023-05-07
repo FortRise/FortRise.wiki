@@ -123,5 +123,18 @@ public class ExampleModModule : FortModule
        // Unload the hooks you've loaded.
     }
 }
+```
 
+### When you're done, go to the `Mods` folder. It should be in the root of TowerFall directory. If you can't see one, create one. Create a new directory that should be the name of your mods, then put the mod in that folder.
+
+**File Hierarchy Example:**
+```
+Content
+DarkWorldContent
+Gamepad_Config
+Mods
+L ExampleMod
+  L ExampleMod.dll
+    meta.json
+Workshop
 ```
