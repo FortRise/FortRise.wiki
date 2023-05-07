@@ -98,7 +98,7 @@ using TowerFall;
 namespace ExampleMod;
 
 
-[Fort("com.terriatf.testmod", "ExampleMod")]
+[Fort("com.me.mymod", "ExampleMod")]
 public class ExampleModModule : FortModule
 {
     public static ExampleModModule Instance;
