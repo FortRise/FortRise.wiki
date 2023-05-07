@@ -125,7 +125,7 @@ public class ExampleModModule : FortModule
 }
 ```
 
-### When you're done, go to the `Mods` folder. It should be in the root of TowerFall directory. If you can't see one, create one. Create a new directory that should be the name of your mods, then put the mod in that folder.
+When you're done, go to the `Mods` folder. It should be in the root of TowerFall directory. If you can't see one, create one. Create a new directory that should be the name of your mods, then put the mod in that folder.
 
 **File Hierarchy Example:**
 ```
