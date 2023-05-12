@@ -65,8 +65,8 @@ Alternatively, you can edit your project files and reference them manually:
       <HintPath>..\TowerFall.exe</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="TowerFall">
-      <HintPath>..\TeuJson.exe</HintPath>
+    <Reference Include="TeuJson">
+      <HintPath>..\TeuJson.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Microsoft.Xna.Framework">
