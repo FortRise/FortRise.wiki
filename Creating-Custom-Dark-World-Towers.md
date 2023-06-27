@@ -23,3 +23,19 @@ This file is used to tell FortRise that this mod in fact exists, and can have it
    "description": "This tower is awesome!"
 }
 ```
+
+After you setup the metadata for you mods, create a folder name `Content`, and inside of it, create another folder name `Levels`, and inside of it, create another folder name `DarkWorld`.
+
+Your file hierarchy should look like this:
+```
+TowerFall
+L Mods
+  L MyAwesomeTower
+    L meta.json
+      Content
+      L Levels
+        L DarkWorld
+```
+
+### Alternatives:
+Alternatively, if you don't want to make a tower pack, and instead just a basic one with limited functionality. 
