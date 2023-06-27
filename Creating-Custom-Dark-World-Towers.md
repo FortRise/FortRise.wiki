@@ -41,7 +41,7 @@ L Mods
 Alternatively, if you don't want to make a tower pack, and instead just a basic one with limited functionality. You can just put the level inside of `Content/Mod/Adventure/DarkWorld`. It loaded it as global levels instead.
 
 ## Setting up Ogmo Editor
-Download the TowerFall Ogmo project, and launch Ogmo Editor. Inside of the editor, Open Project and choose the the project that you've downloaded. You will be entered into an editor with 320x240 space, **DO NOT RESIZE IT** (unless if it's for Wider Set which is 420x240) and has two folders called `icon` and `tilesets`.
+Download the [TowerFall Ogmo project](https://gamebanana.com/tools/13624) from Gamebanana, and launch Ogmo Editor. Inside of the editor, Open Project and choose the the project that you've downloaded. You will be entered into an editor with 320x240 space, **DO NOT RESIZE IT** (unless if it's for Wider Set which is 420x240) and has two folders called `icon` and `tilesets`.
 
 In the folder below the `Unsaved Levels` right-click and create a new subfolder. You will be creating the level inside of that folder.
 ![image](https://github.com/Terria-K/FortRise/assets/86240437/9b4f17cb-f146-4db9-9a34-1a7bcb6dd159)
