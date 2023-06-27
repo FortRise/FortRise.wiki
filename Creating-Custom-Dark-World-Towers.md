@@ -80,7 +80,6 @@ Here is what the level look so far:
 ![image](https://github.com/Terria-K/FortRise/assets/86240437/852d7451-f68c-455f-8a53-3e4361c0c264)
 
 
+If you're asking why it is lacking some level properties. How will I add enemies? How will I add waves? Well, we will answer these questions in this next step.
 
-If you're asking why it is lacking some level properties. How will I add enemies? How will I add waves? These questions will be answered later. But for now, let's focus on level editing.
-
-## TODO
+## Creating a Tower's metadata
