@@ -69,8 +69,8 @@ Spawn a Spawner, so that the enemies can be spawned. Note that, there are three 
 If all of them is missing, the level will crashes. So you better check if enemies are valid.
 
 ## Nodes
-To create a node from Spawners or other entities with a nodes. Press this button or in your keyboard, press `5`.
-![image](https://github.com/Terria-K/FortRise/assets/86240437/fe9e5544-7bf0-4d8a-b8e9-fde1134c6d61)
+To create a node from Spawners or other entities with a nodes. Press this button ![image](https://github.com/Terria-K/FortRise/assets/86240437/fe9e5544-7bf0-4d8a-b8e9-fde1134c6d61), or in your keyboard , press `5`.
+
 Then click and drag to adjust the nodes. For Spawner, the entities will follow the nodes, example for that is the Ghost, Crystals, and Elementals enemies.
 
 ## Portal to the next level
