@@ -38,7 +38,7 @@ L Mods
 ```
 
 ### Alternatives:
-Alternatively, if you don't want to make a tower pack, and instead just a basic one with limited functionality. You can just put the level inside of `Content/Mod/Adventure/Levels/DarkWorld`. It loaded it as global levels instead.
+Alternatively, if you don't want to make a tower pack, and instead just a basic one with limited functionality. You can just put the level inside of `Content/Mod/Adventure/DarkWorld`. It loaded it as global levels instead.
 
 ## Setting up Ogmo Editor
 Download the TowerFall Ogmo project, and launch Ogmo Editor. Inside of the editor, Open Project and choose the the project that you've downloaded. You will be entered into an editor with 320x240 space, **DO NOT RESIZE IT** (unless if it's for Wider Set which is 420x240) and has two folders called `icon` and `tilesets`.
@@ -82,4 +82,89 @@ Here is what the level look so far:
 
 If you're asking why it is lacking some level properties. How will I add enemies? How will I add waves? Well, we will answer these questions in this next step.
 
-## Creating a Tower's metadata
+## Creating a Tower's Data
+To have the data setup in your tower, create `tower.xml` inside of the folder where your levels are in. (You cannot open it in Ogmo Editor, do it in your text editor). Open that file and edit it.
+
+First off, you will have to setup your level with some extra metadata and themes.
+```xml
+<tower>
+ <author>You</author>
+ <theme>
+  <Name>YOURTOWERNAME</Name>
+  <Icon>flight</Icon>
+  <TowerType>Normal</TowerType>
+  <MapPosition x="308" y="90"/>
+  <Music>Flight</Music>
+  <DarknessOpacity>0.15</DarknessOpacity>
+  <Wind>1</Wind>
+  <Tileset>Flight</Tileset>
+  <BGTileset>FlightBG</BGTileset>
+  <Lanterns>DayMountainTorch</Lanterns>
+  <DrillParticleColor>DCF68D</DrillParticleColor>
+  <CrackedBlockColor>DCF68D</CrackedBlockColor>
+  <Background>Flight</Background>
+  <PlayerInvisibility>
+    <Green>1</Green>
+    <Blue>0</Blue>
+    <Pink>0</Pink>
+    <Orange>0</Orange>
+    <White>0</White>
+    <Yellow>0</Yellow>
+    <Cyan>0</Cyan>
+    <Purple>1</Purple>
+    <Red>0</Red>
+  </PlayerInvisibility>
+ </theme>
+
+  ...
+</tower>
+```
+This is your Tower's data, it will be loaded in game and change how your tower will going to look like, and how your wave and enemies ruleset will behave. Instead of loading the ThemeData separately, we inline them instead. It is still similar data to the official one, except that we made it so we don't need to create more files.
+
+(For now, you can have a look on GameData, I will make a resources for Theme TowerData soon).
+
+We used the Flight Theme in this case, and it should look like a Flight theme.
+
+## Waves
+To create a waves in your Tower, first off, create four elements representing the difficulty and a time (we probably don't know what this does):
+```xml
+<tower>
+  ...
+  <normal>
+
+  </normal>
+  <hardcore>
+
+  </hardcore>
+  <legendary>
+  
+  </legendary>
+
+  <time>
+   <base>300</base>
+   <add>40</add>
+  </time>
+</tower>
+```
+
+Inside of any of those difficulties are a set of levels.
+```xml
+<level>
+ <file>0</file>
+ <enemySet>Normal</enemySet>
+ <difficulty>1</difficulty>
+ <waves>2</waves>
+ <treasure>Arrows</treasure>
+</level>
+```
+
+The `file` represents the index of the level, this is why it's better to name your level with this format `xx.json` to easily identify the index of the level. The `enemySet` which we will talk about later, is the enemy ruleset used in this level. The `difficulty` which enemies are going to spawn in this level, desired by the ruleset. The `waves` on how many waves the level last. The higher the waves, the longer the level. And the `treasure` which you can ignore, but this will spawn the item you want to spawn in the level.
+
+This however can be duplicated until you can now make a final level with the boss.
+```xml
+<level>
+ <file>2</file>
+ <boss>0</boss>
+ <treasure>Arrows</treasure>
+</level>
+```
