@@ -62,7 +62,7 @@ BG Tiles and Solid Tiles are quite different from the two. It uses individual ti
 Go to the `ENTITIES` layer and in the right side of the screen, you will see the entities with TowerFall tags. You can make your own entity, however you need some coding for it to spawn. To add a player spawn point, just press the PlayerSpawn the and click on the screen. You will notice that it spawn and you can drag it around.
 
 Spawn a Spawner, so that the enemies can be spawned. Note that, there are three types of enemies that spawn on Spawner, in which case:
-+ `Land Enemies` - An enemies that spawn on Spawner that is almost touching the ground.
++ `Ground Enemies` - An enemies that spawn on Spawner that is almost touching the ground.
 + `Flying Enemies` - An enemies that spawn on Spawner that is not touching any ground.
 + `Node Enemies` - An enemies that spawn on Spawner with the nodes.
 + `All Enemies` - An enemies that spawn on Spawner in all of these criteria.
@@ -160,7 +160,7 @@ Inside of any of those difficulties are a set of levels.
 
 The `file` represents the index of the level, this is why it's better to name your level with this format `xx.json` to easily identify the index of the level. The `enemySet` which we will talk about later, is the enemy ruleset used in this level. The `difficulty` which enemies are going to spawn in this level, desired by the ruleset. The `waves` on how many waves the level last. The higher the waves, the longer the level. And the `treasure` which you can ignore, but this will spawn the item you want to spawn in the level.
 
-This however can be duplicated until you can now make a final level with the boss.
+This however is a sequence of level and can be repeatedly made until you can now make a final level with the boss.
 ```xml
 <level>
  <file>2</file>
@@ -168,3 +168,167 @@ This however can be duplicated until you can now make a final level with the bos
  <treasure>Arrows</treasure>
 </level>
 ```
+Some boss may have some specific entities requirements. If the requirements are not met, it will crashes the game.
+
+Do it in all of the difficulties as well.
+
+## Enemy Set
+The enemy set which acts like collection of enemies, you can spawn these set in your levels within the given difficulty and spawn criteria.
+
+```xml
+<tower>
+  ...
+  <enemies>
+   <set id="Normal">
+      <spawn>
+        <enemy>Slime</enemy>
+        <type>Ground</type>
+        <delay>75</delay>
+        <difficulty>0</difficulty>
+        <weight>1.0</weight>
+      </spawn>
+
+      <spawn>
+        <enemy>Ghost</enemy>
+        <type>Nodes</type>
+        <delay>75</delay>
+        <difficulty>0</difficulty>
+        <weight>1.0</weight>
+      </spawn>
+
+     <spawn>
+        <enemy>Crow</enemy>
+        <type>Air</type>
+        <delay>75</delay>
+        <difficulty>1</difficulty>
+        <weight>0.6</weight>
+      </spawn>
+
+     <spawn>
+        <enemy>Skeleton</enemy>
+        <type>All</type>
+        <delay>75</delay>
+        <difficulty>2</difficulty>
+        <weight>0.2</weight>
+      </spawn>
+   </set>
+  </enemies>
+</tower>
+```
+
+The enemy set has an `id` which is an identifier that will be used by the levels. Inside of it are the collections of enemies that can spawn.
+
+The `enemy` is a name of an enemy that will spawn in this ruleset. The `type` is a criteria where it will spawn given in the specific portals spawn. The `delay` on how fast it is to spawn in a single portal wave. The `difficulty` is the way to make limit the way it spawn in some levels that has a lower difficulty, it will only spawn that enemy when the certain difficulty is reached but sometimes, it will spawn rarely, even though it is not reached yet. The `weight` is the chances of how frequent it is to spawn in a single portal wave.
+
+The whole `tower.xml`:
+  <normal>
+   <level>
+    <file>0</file>
+    <enemySet>Normal</enemySet>
+    <difficulty>1</difficulty>
+    <waves>2</waves>
+    <treasure>Arrows</treasure>
+   </level>
+
+   <level>
+    <file>1</file>
+    <enemySet>Normal</enemySet>
+    <difficulty>1</difficulty>
+    <waves>3</waves>
+   </level>
+
+   <level>
+    <file>2</file>
+    <boss>0</boss>
+    <treasure>Arrows</treasure>
+   </level>
+  </normal>
+  <hardcore>
+   <level>
+    <file>0</file>
+    <enemySet>Normal</enemySet>
+    <difficulty>2</difficulty>
+    <waves>2</waves>
+    <treasure>Arrows</treasure>
+   </level>
+
+   <level>
+    <file>1</file>
+    <enemySet>Normal</enemySet>
+    <difficulty>1</difficulty>
+    <waves>4</waves>
+   </level>
+
+   <level>
+    <file>2</file>
+    <boss>0</boss>
+    <treasure>Arrows</treasure>
+   </level>
+  </hardcore>
+  <legendary>
+   <level>
+    <file>0</file>
+    <enemySet>Normal</enemySet>
+    <difficulty>2</difficulty>
+    <waves>2</waves>
+    <treasure>Arrows</treasure>
+   </level>
+
+   <level>
+    <file>1</file>
+    <enemySet>Normal</enemySet>
+    <difficulty>1</difficulty>
+    <waves>4</waves>
+   </level>
+
+   <level>
+    <file>2</file>
+    <boss>0</boss>
+    <treasure>Arrows</treasure>
+   </level>
+  </legendary>
+
+  <time>
+   <base>300</base>
+   <add>40</add>
+  </time>
+
+  <enemies>
+   <set id="Normal">
+      <spawn>
+        <enemy>Slime</enemy>
+        <type>Ground</type>
+        <delay>75</delay>
+        <difficulty>0</difficulty>
+        <weight>1.0</weight>
+      </spawn>
+
+      <spawn>
+        <enemy>Ghost</enemy>
+        <type>Nodes</type>
+        <delay>75</delay>
+        <difficulty>0</difficulty>
+        <weight>1.0</weight>
+      </spawn>
+
+     <spawn>
+        <enemy>Crow</enemy>
+        <type>Air</type>
+        <delay>75</delay>
+        <difficulty>1</difficulty>
+        <weight>0.6</weight>
+      </spawn>
+
+     <spawn>
+        <enemy>Skeleton</enemy>
+        <type>All</type>
+        <delay>75</delay>
+        <difficulty>2</difficulty>
+        <weight>0.2</weight>
+      </spawn>
+   </set>
+  </enemies>
+</tower>
+
+## Packing up the levels
+To pack up the levels, you simply put the folder that contains the levels and `tower.xml` in it in your `Mods/Content/Levels/DarkWorld` folder. Rename it with the following format: `00 - FirstTowerName`. Or alternatively in `Content/Mods/Adventure/DarkWorld`.
