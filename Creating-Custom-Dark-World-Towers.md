@@ -221,6 +221,36 @@ The enemy set has an `id` which is an identifier that will be used by the levels
 The `enemy` is a name of an enemy that will spawn in this ruleset. The `type` is a criteria where it will spawn given in the specific portals spawn. The `delay` on how fast it is to spawn in a single portal wave. The `difficulty` is the way to make limit the way it spawn in some levels that has a lower difficulty, it will only spawn that enemy when the certain difficulty is reached but sometimes, it will spawn rarely, even though it is not reached yet. The `weight` is the chances of how frequent it is to spawn in a single portal wave.
 
 The whole `tower.xml`:
+```
+<tower>
+ <author>You</author>
+ <theme>
+  <Name>YOURTOWERNAME</Name>
+  <Icon>flight</Icon>
+  <TowerType>Normal</TowerType>
+  <MapPosition x="308" y="90"/>
+  <Music>Flight</Music>
+  <DarknessOpacity>0.15</DarknessOpacity>
+  <Wind>1</Wind>
+  <Tileset>Flight</Tileset>
+  <BGTileset>FlightBG</BGTileset>
+  <Lanterns>DayMountainTorch</Lanterns>
+  <DrillParticleColor>DCF68D</DrillParticleColor>
+  <CrackedBlockColor>DCF68D</CrackedBlockColor>
+  <Background>Flight</Background>
+  <PlayerInvisibility>
+    <Green>1</Green>
+    <Blue>0</Blue>
+    <Pink>0</Pink>
+    <Orange>0</Orange>
+    <White>0</White>
+    <Yellow>0</Yellow>
+    <Cyan>0</Cyan>
+    <Purple>1</Purple>
+    <Red>0</Red>
+  </PlayerInvisibility>
+ </theme>
+
   <normal>
    <level>
     <file>0</file>
@@ -329,6 +359,18 @@ The whole `tower.xml`:
    </set>
   </enemies>
 </tower>
+```
 
 ## Packing up the levels
 To pack up the levels, you simply put the folder that contains the levels and `tower.xml` in it in your `Mods/Content/Levels/DarkWorld` folder. Rename it with the following format: `00 - FirstTowerName`. Or alternatively in `Content/Mods/Adventure/DarkWorld`.
+![image](https://github.com/Terria-K/FortRise/assets/86240437/074b90e8-20b9-461a-95f1-4bf66870bfd0)
+
+
+## Play your levels
+To play the level, launch TowerFall, go to DarkWorld, press the Workshop like button, press the Category button and select your mod name. Press your Tower, select any difficulty and play!
+![image](https://github.com/Terria-K/FortRise/assets/86240437/f12603ca-f4bb-4245-8926-f6ac1ea6ac13)
+
+You can now see what your levels look like and enjoy it!
+![image](https://github.com/Terria-K/FortRise/assets/86240437/444754c6-4f77-4089-877c-780e1fe744e3)
+
+
