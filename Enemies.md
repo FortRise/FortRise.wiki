@@ -219,3 +219,13 @@ This section contains all of the enemy IDs that exists both original and in Fort
 ![image](https://github.com/Terria-K/FortRise/assets/86240437/c26fed60-9ff8-4c9b-8f0f-0ee74c06396f)
 + **Portal:** All
 + **First Appearance:** Cataclysm
+
+## Other Skeleton Types
+Since FortRise manages to spawn any variant of skeletons you want, there is hundred of combination of Skeletons that you can use by permutating its name with the Arrows (Any arrows), S (Shield), Jester, and Mimic.
+
+Example usage:
+```
+ToyJesterS
+WingBoltSkeleton
+WingFeatherSkeleton
+```
