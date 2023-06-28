@@ -1,5 +1,4 @@
-# Enemies
-This section contains all of the enemy IDs that exists both original and in FortRise.
+This section contains all of the enemy IDs that exists both original and in FortRise that can be for creating a set of enemies in Dark World.
 
 ## Ghost
 ![image](https://github.com/Terria-K/FortRise/assets/86240437/4a71e909-e2b6-459a-a13a-221e92b422e6)
