@@ -175,3 +175,48 @@ This section contains all of the enemy IDs that exists both original and in Fort
 ![image](https://github.com/Terria-K/FortRise/assets/86240437/7d5674c3-adfc-4aa6-8290-0912b3655842)
 + **Portal:** All
 + **First Appearance:** Ascension
+
+## FlamingSkull
+![image](https://github.com/Terria-K/FortRise/assets/86240437/a94a2c1e-5aeb-4868-a5e9-11e2e41085f3)
++ **Portal:** Air
++ **First Appearance:** The Amaranth
+
+## DarkBirdman
+![image](https://github.com/Terria-K/FortRise/assets/86240437/4bb76f36-cdcd-4a0f-aabd-e404b108d17c)
++ **Portal:** Air
++ **First Appearance:** The Amaranth
+
+## Exploder
+![image](https://github.com/Terria-K/FortRise/assets/86240437/52333ae2-c803-4e19-9d2d-163a1a5050a7)
++ **Portal:** Nodes
++ **First Appearance:** Dreadwood
+
+## TriggerSkeleton
+![image](https://github.com/Terria-K/FortRise/assets/86240437/66fc7cc3-aa2f-4c35-bd21-28968dcbdeed)
++ **Portal:** All
++ **First Appearance:** Darkfang
+
+## TriggerSkeletonS
+![image](https://github.com/Terria-K/FortRise/assets/86240437/d962a0c1-52d2-405e-b641-309e727f4140)
++ **Portal:** All
++ **First Appearance:** Darkfang
+
+## GreenElemental
+![image](https://github.com/Terria-K/FortRise/assets/86240437/6c58881f-8777-477c-bdfe-e71522cd42f8)
++ **Portal:** Nodes
++ **First Appearance:** Cataclysm
+
+## PrismCrystal
+![image](https://github.com/Terria-K/FortRise/assets/86240437/4dcdf99f-2b84-4e7b-a37e-b0e0c03d5969)
++ **Portal:** Nodes
++ **First Appearance:** Cataclysm
+
+## PrismSkeleton
+![image](https://github.com/Terria-K/FortRise/assets/86240437/97a90c94-002b-4860-9e8d-acc911ae03a2)
++ **Portal:** All
++ **First Appearance:** Cataclysm
+
+## PrismSkeletonS
+![image](https://github.com/Terria-K/FortRise/assets/86240437/c26fed60-9ff8-4c9b-8f0f-0ee74c06396f)
++ **Portal:** All
++ **First Appearance:** Cataclysm
