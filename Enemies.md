@@ -106,13 +106,72 @@ This section contains all of the enemy IDs that exists both original and in Fort
 + **Portal:** All
 + **First Appearance:** Frostfang Keep
 
-## BossCultist
-![image](https://github.com/Terria-K/FortRise/assets/86240437/fddd6650-1170-4e4b-afd3-c54d71d6d464)
-+ **Portal:** Ground
-+ **First Appearance:** King's Court
 
 ## SkeletonS
 ![image](https://github.com/Terria-K/FortRise/assets/86240437/6f3e1083-10a9-4b6e-b0c9-b37cf4619781)
 + **Portal:** All
 + **First Appearance:** King's Court
 
+## BossCultist
+![image](https://github.com/Terria-K/FortRise/assets/86240437/fddd6650-1170-4e4b-afd3-c54d71d6d464)
++ **Portal:** Ground
++ **First Appearance:** King's Court
+
+## BossSkeleton
+![image](https://github.com/Terria-K/FortRise/assets/86240437/657aceb3-f6fa-4450-bb74-be25ce391ef9)
++ **Portal:** All
+
+## BlueSlime
+![image](https://github.com/Terria-K/FortRise/assets/86240437/30ce4a88-5cd9-4ffe-8f5b-24d87a937001)
++ **Portal:** Ground
++ **First Appearance:** Sunken City
+
+## BoltCrystal
+![image](https://github.com/Terria-K/FortRise/assets/86240437/317f733c-9cd6-41eb-b601-39301afaca04)
++ **Portal:** Nodes
++ **First Appearance:** Sunken City
+
+## BoltSkeleton
+![image](https://github.com/Terria-K/FortRise/assets/86240437/6fbfab38-ec6f-451f-bbee-a40dab50a292)
++ **Portal:** All
++ **First Appearance:** Sunken City
+
+## BoltSkeletonS
+![image](https://github.com/Terria-K/FortRise/assets/86240437/89dbf3fa-eb6a-44f3-bee6-d00b8c49cb27)
++ **Portal:** All
++ **First Appearance:** Sunken City
+
+## BlueCrystal
+![image](https://github.com/Terria-K/FortRise/assets/86240437/af0d1bbb-8f2c-4d64-bf59-9b17c914afe2)
++ **Portal:** Nodes
++ **First Appearance:** Moonstone
+
+## TechnoMage
+![image](https://github.com/Terria-K/FortRise/assets/86240437/1da8ff59-01c1-4fa4-82a0-008c56fab6b7)
++ **Portal:** Air
++ **First Appearance:** Moonstone
+
+## Elemental
+![image](https://github.com/Terria-K/FortRise/assets/86240437/e9e26080-d2fc-456b-b6a2-95280ed3fbfe)
++ **Portal:** Nodes
++ **First Appearance:** Towerforge
+
+## SuperBombBat
+![image](https://github.com/Terria-K/FortRise/assets/86240437/b5b1516b-c4b6-4a2a-b8da-6cfb021343db)
++ **Portal:** Air
++ **First Appearance:** Towerforge
+
+## WingSkeleton
+![image](https://github.com/Terria-K/FortRise/assets/86240437/598d2c49-51fb-4808-9c7f-15c16b1e66b1)
++ **Portal:** All
++ **First Appearance:** Ascension
+
+## WingSkeletonS
+![image](https://github.com/Terria-K/FortRise/assets/86240437/e7ea6d50-6148-4428-bedb-390ae078d1da)
++ **Portal:** All
++ **First Appearance:** Ascension
+
+## BossWingSkeleton
+![image](https://github.com/Terria-K/FortRise/assets/86240437/7d5674c3-adfc-4aa6-8290-0912b3655842)
++ **Portal:** All
++ **First Appearance:** Ascension
