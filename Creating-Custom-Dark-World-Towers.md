@@ -66,6 +66,7 @@ Spawn a Spawner, so that the enemies can be spawned. Note that, there are three 
 + `Flying Enemies` - An enemies that spawn on Spawner that is not touching any ground.
 + `Node Enemies` - An enemies that spawn on Spawner with the nodes.
 + `All Enemies` - An enemies that spawn on Spawner in all of these criteria.
+
 If all of them is missing, the level will crashes. So you better check if enemies are valid.
 
 ## Nodes
