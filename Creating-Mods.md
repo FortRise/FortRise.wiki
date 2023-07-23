@@ -37,11 +37,9 @@ To add the needed library to your project.
 ```
 TowerFall
 MMHOOK_TowerFall
-Microsoft.Xna.Framework
-Microsoft.Xna.Framework.Game
+FNA
 TeuJson
 ```
-You can usually find Xna libraries in this directory C:\WINDOWS\Microsoft.NET\assembly\GAC_32
 
 + Make sure to avoid all of your reference being copies of those files in your output directory of your mod to easily pack it when you're done, right-click, select "Properties" and set "Copy Local" to "False" to avoid being copied.
 
@@ -69,12 +67,8 @@ Alternatively, you can edit your project files and reference them manually:
       <HintPath>..\TeuJson.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Microsoft.Xna.Framework">
-      <HintPath>lib\Microsoft.Xna.Framework.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Microsoft.Xna.Framework.Game">
-      <HintPath>lib\Microsoft.Xna.Framework.Game.dll</HintPath>
+    <Reference Include="FNA">
+      <HintPath>..\FNA.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="MMHOOK_TowerFall">
