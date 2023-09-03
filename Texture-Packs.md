@@ -18,7 +18,7 @@ For setting up an atlas, you must match the name of your atlas file base of the 
 + `bgAtlas.png`, `bgAtlas.xml` - For background stuffs.
 
 You must match the name of your SubTexture inside of your atlas to the name of the TowerFall's SubTexture inside of its atlas:
-```
+```xml
 <!-- Vanilla/atlas.xml -->
 <TextureAtlas>
   <SubTexture name="aimers/blue" x="0" y="0" width="30" height="10"/>
@@ -42,7 +42,7 @@ To see the tags, you can use Debug Mode which you can pass to the launch argumen
 **Note that, the tag logic is `OR` and not `AND`. Looking for feedback around this.**
 
 ## Tags Usage
-```
+```xml
 <TextureAtlas>
   <SubTexture name="aimers/blue" x="0" y="0" width="30" height="10" tag="level=Sacred Ground"/>
 </TextureAtlas>
@@ -50,7 +50,7 @@ To see the tags, you can use Debug Mode which you can pass to the launch argumen
 
 If you want two or more textures at the same time with different tags, but it conflict to the other texture file. There is a attribute called `mapTo` which map to the texture like how you do in name, except it has a different name to prevent name conflicts. A good example usage for this is in [Miasma Colors](https://gamebanana.com/mods/466427).
 
-```
+```xml
 <TextureAtlas>
   <SubTexture name="aimers/blue" x="0" y="0" width="30" height="10" tag="level=Sacred Ground"/>
   <SubTexture name="aimers/blueRed" mapTo="aimers/blue" x="40" y="20" width="30" height="10" tag="level=Darkfang"/>
