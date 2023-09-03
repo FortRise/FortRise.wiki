@@ -58,6 +58,6 @@ If you want two or more textures at the same time with different tags, but it co
 ```
 
 # Archer Loader
-If you want to add or manage an archer easily, check out this amazing mod created by RedDude called [Archer Loader](https://github.com/RedDude/ArcherLoader) which basically improves the way how you create and load.
+If you want to add or manage an archer easily, check out this amazing mod created by RedDude called [Archer Loader](https://github.com/RedDude/ArcherLoader) which basically improves the way how you create and load archers.
 
 A documentation for Archer Loader can be found in the [Archer Loader Github](https://github.com/RedDude/ArcherLoader/wiki).
