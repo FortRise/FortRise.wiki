@@ -7,9 +7,6 @@ These are a non-exhaustive alphabetical mod lists that are created in FortRise:
 **B**
 + [Blink Arrow](https://github.com/KonspiracieTheorie/BlinkArrows) - ([KonspiracieTheorie](https://github.com/KonspiracieTheorie))
 
-**E**
-+ [Eight-Player Mode](https://github.com/Terria-K/EightPlayerMod) - ([Terria](https://github.com/Terria-K) and [RedDude](https://github.com/RedDude))
-
 **M**
 + [Mech KingReaper Skin](https://gamebanana.com/mods/470921) - ([Terria](https://github.com/Terria-K))
 + [MenuVariants Mod](https://gamebanana.com/mods/461510) - ([CoolModder](https://github.com/CoolModder))
@@ -29,5 +26,6 @@ These are a non-exhaustive alphabetical mod lists that are created in FortRise:
 
 **W**
 + [Warlord's Return](https://github.com/CoolModder/Towerfall-Redemption/releases/tag/v1.5.0-Warlord) - ([CoolModder](https://github.com/CoolModder))
++ [WiderSet Mod](https://github.com/Terria-K/EightPlayerMod) - ([Terria](https://github.com/Terria-K) and [RedDude](https://github.com/RedDude))
 
 If you have any mods that you want it to be in the list, feel free to ping me in the [TowerFall Official Discord Server](https://discord.gg/6qjaePQ)
