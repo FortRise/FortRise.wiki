@@ -25,7 +25,7 @@ These are a non-exhaustive alphabetical mod lists that are created in FortRise:
 
 **T**
 + [TF.EX (TowerFall NetPlay WIP)](https://github.com/Fcornaire/TF.EX) - ([DShad](https://github.com/Fcornaire))
-+ [TowerBall](https://github.com/CoolModder/Towerfall-Redemption/releases/tag/v2.0.0-Ball) - Original by ([Suyooo](https://github.com/Suyooo), Ported by [CoolModder](https://github.com/CoolModder))
++ [TowerBall](https://github.com/CoolModder/Towerfall-Redemption/releases/tag/v2.0.0-Ball) - (Original by [Suyooo](https://github.com/Suyooo), Ported by [CoolModder](https://github.com/CoolModder))
 
 **W**
 + [Warlord's Return](https://github.com/CoolModder/Towerfall-Redemption/releases/tag/v1.5.0-Warlord) - ([CoolModder](https://github.com/CoolModder))
