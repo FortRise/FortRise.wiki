@@ -50,6 +50,14 @@ public override RoundLogic CreateRoundLogic(Session session)
 ```
 This should work perfectly, however since this round logic does not have an actual logic, this won't really do anything and you are the one who can actually decide its function.
 
+You can also pass the context in your round logic, just add a parameter that accepts your gamemode in your round logic, this is what the context is meant to be:
+```csharp
+public override RoundLogic CreateRoundLogic(Session session) 
+{
+    return new AwesomenessRoundLogic(session, this);
+}
+```
+
 # Changing your coin sprite
 Changing coin sprite is fairly easy, you just need to provide the sprite of your own, or just use the vanilla one like the skull. Inside on your gamemode context, override a function called CoinSprite() that accepts a `Sprite<int>` type.
 
