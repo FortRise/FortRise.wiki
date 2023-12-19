@@ -68,3 +68,10 @@ public override void Initialize()
      CoinOffset = 12;
 }
 ```
+
+# Advanced
+Custom gamemodes are registered in `ModRegisters`, in which case, you can use the game mode context to check the current mode.
+
+```csharp
+Session.MatchSettings.Mode == ModRegisters.GameModeType<MyGameMode>();
+```
