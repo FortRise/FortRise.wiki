@@ -47,3 +47,22 @@ public override RoundLogic CreateRoundLogic(Session session)
 }
 ```
 This should work perfectly, however since this round logic does not have an actual logic, this won't really do anything and you are the one who can actually decide its function.
+
+# Changing your coin sprite
+Changing coin sprite is fairly easy, you just need to provide the sprite of your own, or just use the vanilla one like the skull. Inside on your gamemode context, override a function called CoinSprite() that accepts a `Sprite<int>` type.
+
+```csharp
+public override Sprite<int> CoinSprite() 
+{
+     // For this example, we used the DeathSkull sprite.
+     return DeathSkull.GetSprite();
+}
+```
+If you need to adjust its offset on scoring, you can do it in `Initalize()`.
+```csharp
+public override void Initialize() 
+{
+     //... Snip ...
+     CoinOffset = 12;
+}
+```
