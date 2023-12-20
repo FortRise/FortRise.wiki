@@ -139,7 +139,7 @@ public override void Render(RenderTarget2D canvas)
 # Activate the shader
 This shader is fully completed, now we need to activate it in our level. To do this, we can hook the Level Begin's method to get around with it.
 
-```
+```csharp
 public override void Load() 
 {
       On.TowerFall.Level.Begin += Begin_patch;
