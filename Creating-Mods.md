@@ -26,9 +26,16 @@ After you initialized your project.
 	"version": "1.0.0",
 	"author": "<An author of this mod>",
 	"description": "A very awesome mod created by you",
-	"dll": "Path/To/Your.dll"
+	"dll": "Path/To/Your.dll",
+        "dependencies": [
+             {
+                   "name": "FortRise",
+                   "version": "5.0.0"
+             }
+        ]
 }
 ```
+
 To add the needed library to your project.
 
 **Visual Studio:**
@@ -38,7 +45,6 @@ To add the needed library to your project.
 TowerFall
 MMHOOK_TowerFall
 FNA
-TeuJson
 ```
 
 + Make sure to avoid all of your reference being copies of those files in your output directory of your mod to easily pack it when you're done, right-click, select "Properties" and set "Copy Local" to "False" to avoid being copied.
@@ -61,10 +67,6 @@ Alternatively, you can edit your project files and reference them manually:
   <ItemGroup>
     <Reference Include="TowerFall">
       <HintPath>..\TowerFall.exe</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="TeuJson">
-      <HintPath>..\TeuJson.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="FNA">
