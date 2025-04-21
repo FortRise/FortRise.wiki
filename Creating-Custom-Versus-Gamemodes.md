@@ -44,7 +44,7 @@ public class Awesomeness : IVersusGameMode
 ```
 
 After that, in your FortModule in the Initialize method, use this following method:
-```
+```csharp
 public override void Initialize() 
 {
        Registry.GameModes.RegisterVersusGameMode(new Awesomeness());
