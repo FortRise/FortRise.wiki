@@ -17,7 +17,7 @@ Open `meta.json` file in any text editor you want to use.
 This file is used to tell FortRise that this mod in fact exists, and can have its name, version and the author of the mod. The file should look like this:
 ```json
 {
-   "name": "MyAwesomeTower",
+   "name": "Author.MyAwesomeTower",
    "version": "1.0.0",
    "author": "You",
    "description": "This tower is awesome!"
@@ -28,7 +28,7 @@ After you setup the metadata for you mods, create a folder name `Content`, and i
 
 Your file hierarchy should look like this:
 ```
-TowerFall
+FortRise
 L Mods
   L MyAwesomeTower
     L meta.json
