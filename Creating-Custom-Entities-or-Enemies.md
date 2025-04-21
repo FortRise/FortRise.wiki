@@ -58,5 +58,7 @@ public override void Initialize()
 }
 ```
 
+Take note that, this guide does not create a fully blown entity, it is just a skeletal framework for you to work on.
+
 ## Custom Entity
 ### TODO
