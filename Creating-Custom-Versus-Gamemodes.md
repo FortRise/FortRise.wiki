@@ -3,26 +3,13 @@ This sections would help you to create a custom gamemode in versus mode.
 # Creating the mode context.
 This gamemode context is important if you want to have a session-based gameplay in your mode without having to messed around with `Session` class. 
 ```csharp
-public class Awesomeness : CustomGameMode 
+public class Awesomeness : IVersusGameMode 
 {
-     public override void Initialize() 
-     {
-          // Load your mod's metadata here. Changing Name property is optional, however if you don't trust the loader, you can freely set it on your own.
-          // Name = "AwesomeNess";
-          // The Icon must point to your icon path. (MyMod is just an example, use your mod name instead).
-          Icon = TFGame.Atlas["MyMod/gameModes/awesomeness"];
-          NameColor = Color.Yellow; // NameColor is the text color that shown when the game started.
-          TeamMode = false; // If it's team mode
-     }
+     public string Name => "Baron";
+     public Color NameColor => Color.LightPink;
+     public Subtexture Icon => TFGame.Atlas["MyMod/gameModes/awesomeness"];
 
-     public override void InitializeSounds() 
-     {
-          // Due to how FortRise loads vanilla sound, this is separated unless if you have your own custom sfx in your module.
-          // EarnedCoinSound = ???;
-          // LoseCoinSound = ???;
-     }
-
-     public override RoundLogic CreateRoundLogic(Session session) 
+     public RoundLogic OnCreateRoundLogic(Session session) 
      {
          // TODO Create my own round logic.
      }
@@ -42,12 +29,28 @@ public class AwesomenessRoundLogic : RoundLogic // You can freely inherit the va
 }
 ```
 And then, we instantiate this round logic in the gamemode context like this:
-```csharp
-public override RoundLogic CreateRoundLogic(Session session) 
+```diff
+public class Awesomeness : IVersusGameMode 
 {
-    return new AwesomenessRoundLogic(session);
+     public string Name => "Baron";
+     public Color NameColor => Color.LightPink;
+     public Subtexture Icon => TFGame.Atlas["MyMod/gameModes/awesomeness"];
+
+     public RoundLogic OnCreateRoundLogic(Session session) 
+     {
++           return new AwesomenessRoundLogic(session);
+     }
 }
 ```
+
+After that, in your FortModule in the Initialize method, use this following method:
+```
+public override void Initialize() 
+{
+       Registry.GameModes.RegisterVersusGameMode(new Awesomeness());
+}
+```
+
 This should work perfectly, however since this round logic does not have an actual logic, this won't really do anything and you are the one who can actually decide its function.
 
 You can also pass the context in your round logic, just add a parameter that accepts your gamemode in your round logic, this is what the context is meant to be:
@@ -61,25 +64,32 @@ public override RoundLogic CreateRoundLogic(Session session)
 # Changing your coin sprite
 Changing coin sprite is fairly easy, you just need to provide the sprite of your own, or just use the vanilla one like the skull. Inside on your gamemode context, override a function called CoinSprite() that accepts a `Sprite<int>` type.
 
-```csharp
-public override Sprite<int> CoinSprite() 
+```diff
+public class Awesomeness : IVersusGameMode 
 {
-     // For this example, we used the DeathSkull sprite.
-     return DeathSkull.GetSprite();
-}
-```
-If you need to adjust its offset on scoring, you can do it in `Initalize()`.
-```csharp
-public override void Initialize() 
-{
-     //... Snip ...
-     CoinOffset = 12;
+     public string Name => "Baron";
+     public Color NameColor => Color.LightPink;
+     public Subtexture Icon => TFGame.Atlas["MyMod/gameModes/awesomeness"];
+
+     public RoundLogic OnCreateRoundLogic(Session session) 
+     {
+            return new AwesomenessRoundLogic(session);
+     }
++   public Sprite<int> OverrideCoinSprite(Session session)
++   {
++          return DeathSkull.GetSprite();
++   }
+
++   public int OverrideCoinOffset(Session? session)
++   {
++       return 12;
++   }
 }
 ```
 
 # Advanced
-Custom gamemodes are registered in `ModRegisters`, in which case, you can use the game mode context to check the current mode.
+After registring a custom versus gamemode, it returns a `IVersusGameModeEntry` that you can use to check certain thing such as checking if a current gamemode is this gamemode:
 
 ```csharp
-Session.MatchSettings.Mode == ModRegisters.GameModeType<MyGameMode>();
+Session.MatchSettings.Mode == MyModule.AwesomenessGameMode.Modes;
 ```
