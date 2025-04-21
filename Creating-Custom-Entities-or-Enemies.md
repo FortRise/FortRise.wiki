@@ -6,47 +6,57 @@ To create a custom enemies, create a class that extends `TowerFall.Enemy`, add `
 ```csharp
 using FortRise;
 
-[CustomEnemy("SlimeMod/SlimeTurret")]
+
 public class SlimeTurret : Enemy 
 {
      public SlimeTurret(Vector2 position, Facing facing) : base(position, facing) {} 
 }
 ```
-You have to define the constructor for it to be able to build your mod. There is only one allowed signature you can use for constructor, which is `SlimeTurret(Vector2 position, Facing facing)`. Exceeding to that will not work at all, or will be invalidated as the game doesn't know what you're trying to do.
-
-You can also make a different set of enemy type with it by simply adding a static method for your entity.
+This alone is enough to be registered in the registry, so what you have to do is to go to your FortModule in the Initialize method, and write the following code:
 ```csharp
-[CustomEnemy(
-     "SlimeMod/SlimeTurret = Normal",
-     "SlimeMod/SlimeTurretS = Shielded",
-     "SlimeMod/SlimeTurretEnraged = Enraged"
-)]
-public class SlimeTurret : Enemy 
-{ 
-     private bool shield;
-     private float speed = 0.5f;
-     public static SlimeTurret Normal(Vector2 position, Facing facing) 
-     {
-          return new SlimeTurret(position, facing);
-     }
-
-     public static SlimeTurret Shielded(Vector2 position, Facing facing) 
-     {
-          var slimeTurret = new SlimeTurret(position, facing);
-          slimeTurret.shield = true;
-          return slimeTurret;
-     }
-
-     public static SlimeTurret Enraged(Vector2 position, Facing facing) 
-     {
-          var slimeTurret = new SlimeTurret(position, facing);
-          slimeTurret.speed = 3f;
-          return slimeTurret;
-     }
-     ...
+public override void Initialize()
+{
+       Registry.Enemies.RegisterEnemies("SlimeTurret", new() 
+       {
+            Name = "Slime Turret",
+            Loader = (position, facing, nodes) => new SlimeTurret(position, facing);
+       });
 }
 ```
-The static method will then overshadowed the constructor and any signature is allowed as long as you assign it in the static method.
+You specify the id of your enemy, then in the second argument, you add a configuration for the enemy. Set its name as a visual hint for debug window, and a loader on how the enemy will spawn.
+
+You can add more variant to the enemy when you have lots of feature.
+
+You can also make a different set of enemy type with it by simply adding a static method for your entity.
+```diff
+public class SlimeTurret : Enemy 
+{ 
++    public bool Shield;
++    public float Speed = 0.5f;
+     public SlimeTurret(Vector2 position, Facing facing) : base(position, facing) {} 
+}
+```
+
+```diff
+public override void Initialize()
+{
+       Registry.Enemies.RegisterEnemies("SlimeTurret", new() 
+       {
+            Name = "Slime Turret",
+            Loader = (position, facing, nodes) => new SlimeTurret(position, facing);
+       });
++      Registry.Enemies.RegisterEnemies("SlimeTurretS", new() 
++      {
++           Name = "Slime Turret Shield",
++           Loader = (position, facing, nodes) => new SlimeTurret(position, facing) { Shield = true };
++      });
++      Registry.Enemies.RegisterEnemies("SlimeTurretEnraged", new() 
++      {
++           Name = "Slime Turret Enraged",
++           Loader = (position, facing, nodes) => new SlimeTurret(position, facing) { Speed = 3 };
++      });
+}
+```
 
 ## Custom Entity
 ### TODO
