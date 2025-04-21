@@ -128,3 +128,5 @@ L ExampleMod
     meta.json
 L blacklist.txt
 ```
+
+Launch the game, and the mod should appear in to the mod list!
