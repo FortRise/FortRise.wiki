@@ -2,7 +2,7 @@
 
 ## Prerequisites
 + FortRise
-+ Visual Studio 2015 or newer or another IDE that supports C# or you can use the [dotnet CLI](https://learn.microsoft.com/en-us/dotnet/core/tools/). You need to have a .NET Framework >= 4.7.2 target pack installed as this is the current version that the mod loader is using.
++ .NET 9.0
 
 ## Setup
 This section will helps you how you can setup your mod in both Visual Studio or in the CLI.
@@ -10,7 +10,7 @@ This section will helps you how you can setup your mod in both Visual Studio or 
 **Visual Studio:**
 + Open Visual Studio.
 + Create a new project.
-+ Select the template `Class Library` or `Class Library (.NET Framework)`
++ Select the template `Class Library`.
 + Name your mod and select a path.
 
 **Dotnet CLI:**
@@ -22,9 +22,10 @@ After you initialized your project.
 + Create a file called `meta.json` text file with the following content:
 ```json
 {
-	"name": "<YourModName>",
+	"name": "<You>.<YourModName>",
+        "displayName": "<Your Mod Display Name>"
 	"version": "1.0.0",
-	"author": "<An author of this mod>",
+	"author": "<You>",
 	"description": "A very awesome mod created by you",
 	"dll": "Path/To/Your.dll",
         "dependencies": [
@@ -36,53 +37,42 @@ After you initialized your project.
 }
 ```
 
-To add the needed library to your project.
+After creating the `meta.json`, you need to edit your project's csproj to add an additional package:
 
-**Visual Studio:**
-+ Add the `meta.json` as your content file to your project.
-+ Right click your project's "References" and select "Add Reference" then "Browse" into the TowerFall directory. Find the following in this block and add it to your reference. You can add TowerFall as a reference and its also the one that you mostly needed:
-```
-TowerFall
-MMHOOK_TowerFall
-FNA
-```
-
-+ Make sure to avoid all of your reference being copies of those files in your output directory of your mod to easily pack it when you're done, right-click, select "Properties" and set "Copy Local" to "False" to avoid being copied.
-
-
-Alternatively, you can edit your project files and reference them manually:
-```xml
+```diff
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
++ <ItemGroup>
++   <PackageReference Include="FortRise.Configuration" Version="1.2.1" />
++ </ItemGroup>
+
+</Project>
+```
+
+The package will locate possible FortRise installation such as Steam's game path, should be close to your TowerFall's game installation. If it cannot find it, you could manually override the path location.
+```diff
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
++   <ModLoaderPath>path/to/FortRise</ModLoaderPath>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="meta.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <PackageReference Include="FortRise.Configuration" Version="1.2.1" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Reference Include="TowerFall">
-      <HintPath>..\TowerFall.exe</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="FNA">
-      <HintPath>..\FNA.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="MMHOOK_TowerFall">
-      <HintPath>..\MMHOOK_TowerFall.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-  </ItemGroup>
 </Project>
 ```
 
 ## Your First Fort
-In FortRise, you will create a Fort to Rise. Create a class that extends with the `FortModule` in your project. Then annotate your class with a `FortAttribute` with a GUID and a name. Your module class should look like this.
+In FortRise, you will create a Fort to Rise. Create a class that extends with the `FortModule` in your project.
 
 See most of the [examples](https://github.com/Terria-K/ExampleFortRiseMod) here.
 
@@ -94,7 +84,6 @@ using TowerFall;
 namespace ExampleMod;
 
 
-[Fort("com.me.mymod", "ExampleMod")]
 public class ExampleModModule : FortModule
 {
     public static ExampleModModule Instance;
@@ -104,14 +93,22 @@ public class ExampleModModule : FortModule
         Instance = this;
     }
 
+    public override void Initialize()
+    {
+       // This is where you register a lot of features such as custom arrows, variants, pickups, etc..
+       // Use the Registry property to do so.
+    }
+
     public override void LoadContent()
     {
-       // This is where you load your contents.  
+       // This is where you load your contents.
+       // Use Content property to do so.
     }
 
     public override void Load()
     {
        // This is where your hooks located.
+       // Common hooks such as On.TowerFall. are always called here.
     }
 
     public override void Unload()
@@ -121,16 +118,13 @@ public class ExampleModModule : FortModule
 }
 ```
 
-When you're done, go to the `Mods` folder. It should be in the root of TowerFall directory. If you can't see one, create one. Create a new directory that should be the name of your mods, then put the mod in that folder.
+When you're done, go to the `Mods` folder. It should be in the root of FortRise directory. If you can't see one, create one. Create a new directory that should be the name of your mods, then put the mod in that folder.
 
 **File Hierarchy Example:**
 ```
-Content
-DarkWorldContent
-Gamepad_Config
 Mods
 L ExampleMod
   L ExampleMod.dll
     meta.json
-Workshop
+L blacklist.txt
 ```
