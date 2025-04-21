@@ -62,7 +62,7 @@ public override RoundLogic CreateRoundLogic(Session session)
 ```
 
 # Changing your coin sprite
-Changing coin sprite is fairly easy, you just need to provide the sprite of your own, or just use the vanilla one like the skull. Inside on your gamemode context, override a function called CoinSprite() that accepts a `Sprite<int>` type.
+Changing coin sprite is fairly easy, you just need to provide the sprite of your own, or just use the vanilla one like the skull. Inside on your game mode, add a function called OverrideCoinSprite() that accepts a `Sprite<int>` type. This is covered by the `IVersusGameMode` interface.
 
 ```diff
 public class Awesomeness : IVersusGameMode 
