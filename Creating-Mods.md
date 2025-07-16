@@ -48,7 +48,7 @@ After creating the `meta.json`, you need to edit your project's csproj to add an
   </PropertyGroup>
 
 + <ItemGroup>
-+   <PackageReference Include="FortRise.Configuration" Version="1.3.1" />
++   <PackageReference Include="FortRise.Configuration" Version="1.5.1" />
 + </ItemGroup>
 
 </Project>
@@ -65,55 +65,36 @@ The package will locate possible FortRise installation such as Steam's game path
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="FortRise.Configuration" Version="1.3.1" />
+    <PackageReference Include="FortRise.Configuration" Version="1.5.1" />
   </ItemGroup>
 
 </Project>
 ```
 
-## Your First Fort
-In FortRise, you will create a Fort to Rise. Create a class that extends with the `FortModule` in your project.
+## Your Mod
+In FortRise, you will create a mod using the `Mod` class to begin with.
 
 See most of the [examples](https://github.com/Terria-K/ExampleFortRiseMod) here.
 
 ```csharp
 using FortRise;
-using Monocle;
 using TowerFall;
+using Microsoft.Extensions.Logging;
 
 namespace ExampleMod;
 
 
-public class ExampleModModule : FortModule
+public class ExampleModModule : Mod
 {
-    public static ExampleModModule Instance;
+    public static ExampleModModule Instance = null!;
 
-    public ExampleModModule() 
+    public ExampleModModule(IModContent content, IModuleContext context, ILogger logger) : base(content, context, logger)
     {
         Instance = this;
-    }
-
-    public override void Initialize()
-    {
        // This is where you register a lot of features such as custom arrows, variants, pickups, etc..
-       // Use the Registry property to do so.
-    }
-
-    public override void LoadContent()
-    {
-       // This is where you load your contents.
-       // Use Content property to do so.
-    }
-
-    public override void Load()
-    {
-       // This is where your hooks located.
-       // Common hooks such as On.TowerFall. are always called here.
-    }
-
-    public override void Unload()
-    {
-       // Unload the hooks you've loaded.
+       // use context.Registry for adding new feature to the game.
+       // This is also where you hook methods from the game.
+       // use context.Harmony for hooks.
     }
 }
 ```
