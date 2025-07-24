@@ -65,7 +65,7 @@ The package will locate possible FortRise installation such as Steam's game path
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="FortRise.Configuration" Version="1.5.1" />
+    <PackageReference Include="FortRise.Configuration" Version="1.5.2" />
   </ItemGroup>
 
 </Project>
