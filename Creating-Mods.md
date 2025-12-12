@@ -2,7 +2,7 @@
 
 ## Prerequisites
 + FortRise
-+ .NET 9.0
++ .NET 10.0
 
 ## Setup
 This section will helps you how you can setup your mod in both Visual Studio or in the CLI.
@@ -43,7 +43,7 @@ After creating the `meta.json`, you need to edit your project's csproj to add an
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
