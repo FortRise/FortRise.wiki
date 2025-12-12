@@ -59,7 +59,7 @@ The package will locate possible FortRise installation such as Steam's game path
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
 +   <ModLoaderPath>path/to/FortRise</ModLoaderPath>
   </PropertyGroup>
