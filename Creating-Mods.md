@@ -31,7 +31,7 @@ After you initialized your project.
         "dependencies": [
              {
                    "name": "FortRise",
-                   "version": "5.0.0"
+                   "version": "5.5.0"
              }
         ]
 }
@@ -48,7 +48,7 @@ After creating the `meta.json`, you need to edit your project's csproj to add an
   </PropertyGroup>
 
 + <ItemGroup>
-+   <PackageReference Include="FortRise.Configuration" Version="1.5.6" />
++   <PackageReference Include="FortRise.Configuration" Version="1.6.2" />
 + </ItemGroup>
 
 </Project>
@@ -65,7 +65,7 @@ The package will locate possible FortRise installation such as Steam's game path
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="FortRise.Configuration" Version="1.5.6" />
+    <PackageReference Include="FortRise.Configuration" Version="1.6.2" />
   </ItemGroup>
 
 </Project>
